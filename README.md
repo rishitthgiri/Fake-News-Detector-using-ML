@@ -56,5 +56,6 @@ These ensure the model is learning meaningful patterns, not shortcuts.
 - Accuracy: ~87%
 - Improved recall for fake news after class weighting
 - Performance higher than majority-class baseline
-- Shuffled-label accuracy drops to baseline levels, confirming model reliability
+- Shuffled-label accuracy drops to baseline levels, confirming model reliability 
+
 
