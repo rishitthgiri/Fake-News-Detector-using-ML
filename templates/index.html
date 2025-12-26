@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detector</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #050505, #0a1f24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e6f7f8;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(15, 30, 35, 0.9);
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #2fd6d9;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #b6dfe3;
+            margin-bottom: 25px;
+        }
+
+        .note {
+            background: rgba(47, 214, 217, 0.1);
+            border-left: 4px solid #2fd6d9;
+            padding: 12px 15px;
+            margin-bottom: 25px;
+            text-align: left;
+            font-size: 14px;
+            color: #cfeff2;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            resize: none;
+            background: #0b1f24;
+            color: #e6f7f8;
+            font-size: 15px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        textarea::placeholder {
+            color: #8fbfc4;
+        }
+
+        textarea:focus {
+            box-shadow: 0 0 0 2px #2fd6d9;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 30px;
+            font-size: 15px;
+            border: none;
+            border-radius: 30px;
+            background: #2fd6d9;
+            color: #062025;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: #22b6b9;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .real {
+            color: #4ee39a;
+        }
+
+        .fake {
+            color: #ff6b6b;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #8fbfc4;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Fake News Detector</h1>
+        <div class="subtitle">
+            Machine Learning based credibility estimation
+        </div>
+
+        <div class="note">
+            <strong>Note:</strong><br>
+            Enter a news-style headline or short article text.  
+            This model evaluates linguistic patterns and does not verify factual correctness.
+        </div>
+
+        <form method="post">
+            <textarea name="news" placeholder="Example: Government releases official climate policy report"></textarea>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result {{ 'real' if prediction == 'REAL NEWS' else 'fake' }}">
+                Prediction: {{ prediction }}
+            </div>
+        {% endif %}
+
+        <div class="footer">
+            This tool is for educational and research purposes only.
+        </div>
+    </div>
+</body>
+</html>

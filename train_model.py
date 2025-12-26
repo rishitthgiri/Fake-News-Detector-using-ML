@@ -1,11 +1,11 @@
 import pandas as pd
+import joblib
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+from sklearn.metrics import accuracy_score
 
 df = pd.read_csv("FakeNewsNet.csv")
-
 df = df[["title", "source_domain", "real"]].dropna()
 
 df["text"] = df["title"] + " " + df["source_domain"]
@@ -33,12 +33,10 @@ model = LogisticRegression(
 
 model.fit(X_train_tfidf, y_train)
 
-y_pred = model.predict(X_test_tfidf)
+accuracy = accuracy_score(y_test, model.predict(X_test_tfidf))
+print("Model Accuracy:", accuracy)
 
-accuracy = accuracy_score(y_test, y_pred)
+joblib.dump(model, "model.pkl")
+joblib.dump(vectorizer, "vectorizer.pkl")
 
-print(f"Model Accuracy: {accuracy}")
-print("\nClassification Report:")
-print(classification_report(y_test, y_pred))
-print("\nConfusion Matrix:")
-print(confusion_matrix(y_test, y_pred))
+print("Model and vectorizer saved.")
